@@ -6,6 +6,21 @@ A DSH/Codex-style skill for converting a PDF into a validated, reflowable
 EPUB 3. It supports PDFs with a text layer and image-only scans (OCR), with
 sample and plate-page review gates, resumable page OCR, and honest limits.
 
+## 一行指令安装（复制给 Agent）
+
+把下面这段**整段复制给对方的 Agent**，它会克隆本仓库、找到自己的 skills 目录、
+阅读 `SKILL.md` 并安装本地 PDF/OCR 依赖：
+
+```text
+请从 https://github.com/william1hall/pdf-to-epub 安装并使用名为 pdf-to-epub 的 skill：把仓库克隆到你的用户级 skills 目录下的 pdf-to-epub 文件夹（DSH 为 ~/.dsh/skills/pdf-to-epub，其他 agent 用各自约定的 skills 目录）；在仓库根目录运行 python scripts/install_runtime.py 安装本地 PDF/OCR 依赖；阅读 SKILL.md 并严格按其中流程工作。装好后告诉我已就绪，然后等我发送 PDF。
+```
+
+装好后，把 PDF 路径填进下面这句发给 Agent：
+
+```text
+请用 pdf-to-epub skill 把 <PDF 路径> 转成可重排 EPUB。先做样张评估，并告诉我低置信度行、未匹配标题和图表页候选，等我确认后再继续。
+```
+
 ## 安装为 DSH skill
 
 把整个 `pdf-to-epub` 目录放到用户级 skill 目录，所有会话都可以发现：
