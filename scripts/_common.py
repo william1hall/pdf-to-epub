@@ -30,6 +30,15 @@ def add_runtime() -> str | None:
     return None
 
 
+def engine_command(script: str, args: list[str] | None = None) -> list[str]:
+    """Command for one pipeline step, both in normal Python and frozen GUI mode."""
+    if getattr(sys, "frozen", False):
+        base = [sys.executable, "--engine", script]
+    else:
+        base = [sys.executable, str(Path(__file__).with_name(script))]
+    return base + list(args or [])
+
+
 def require_runtime(module: str):
     """Import a module or explain how to install the persistent runtime."""
     add_runtime()

@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-from _common import add_runtime, parse_page_spec, read_manifest, save_json
+from _common import add_runtime, engine_command, parse_page_spec, read_manifest, save_json
 
 RAPID_PARAMS = {
     "Global.log_level": "error",
@@ -128,9 +128,9 @@ def main() -> int:
         logs.append((logp, lf))
         env = os.environ.copy()
         env["PYTHONIOENCODING"] = "utf-8"
-        cmd = [sys.executable, str(Path(__file__).resolve()), "--work", str(work),
+        cmd = engine_command("ocr_pages.py", ["--work", str(work),
                "--pages", ",".join(map(str, plist)), "--workers", "1", "--threads", str(args.threads),
-               "--worker-index", str(idx), "--worker-total", str(args.workers)]
+               "--worker-index", str(idx), "--worker-total", str(args.workers)])
         if args.retry:
             cmd += ["--retry", "--threshold", str(args.threshold)]
         if args.force:

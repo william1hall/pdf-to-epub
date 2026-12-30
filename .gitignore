@@ -1,0 +1,23 @@
+# Local OCR/PDF runtime and per-book work directories
+.skill-runtimes/
+desktop/build/
+desktop/dist/
+.venv/
+_work/
+work/
+**/.work/
+**/_work/
+__pycache__/
+*.py[cod]
+
+# Test outputs and source documents (do not commit someone else's book)
+.skill-test-*/
+.skill-test-*
+*.epub
+*.pdf
+
+# Editors and OS junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

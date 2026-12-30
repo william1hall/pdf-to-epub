@@ -49,3 +49,33 @@ NCX targets, image existence and non-empty `alt`.
 - Plate candidates are heuristic suggestions and must be reviewed by the user.
 - No region-level mixed text/figure splitting: a candidate page is either
   whole-page reflow text or a whole-page scan image.
+
+## Windows desktop EXE validation — 2026-12-31
+
+- Tkinter GUI instantiated with DPI awareness; window is centred and controls
+  fit the default 950×840 window.
+- GUI workflow tested end-to-end in development mode for:
+  - the 2-page native text PDF → EPUB + `.review.md` generated, validator PASS;
+  - the 2-page scanned PDF → 2 worker-process OCR, plate confirmation dialog,
+    EPUB + `.review.md` generated, validator PASS.
+- Final PyInstaller onedir build: `PDF-to-EPUB.exe` plus `_internal/` (about
+  451 MB uncompressed). The final archive is `pdf-to-epub-windows-x64.zip`
+  (about 217 MB).
+- Packaged GUI: launched on this Windows machine, window detected and icon /
+  layout screenshot captured (`desktop/screenshot.png`).
+- Packaged `--engine` mode (the exact path used by the GUI's child processes)
+  reproduced native probe/prepare/rebuild/build/validate and a full scanned
+  pipeline with two OCR worker processes → EPUB validator PASS.
+- Fixed packaging-only issue: bundled old `MSVCP140.dll` 14.29 crashed ONNX
+  Runtime 1.32. The spec now replaces it (and `VCRUNTIME140`) with the newer
+  system redistributable DLLs; rebuilt EXE imports `onnxruntime`, `cv2`,
+  `pymupdf`, `rapidocr` successfully and completes scanned OCR.
+
+Not yet validated for the EXE:
+- A full 468-page book conversion through the new GUI (only the small scan
+  and native fixtures were run through the frozen pipeline);
+- On a clean second Windows PC without Python/VC runtime installed. The
+  onedir bundle ships the Python runtime and the MSVC redistributable
+  DLLs, but that clean-machine scenario has not been physically tested.
+- Code signing/Authenticode and SmartScreen reputation.
+- Official EPUBCheck on the EXE output (custom validator passed).
