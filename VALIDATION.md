@@ -79,3 +79,28 @@ Not yet validated for the EXE:
   DLLs, but that clean-machine scenario has not been physically tested.
 - Code signing/Authenticode and SmartScreen reputation.
 - Official EPUBCheck on the EXE output (custom validator passed).
+
+## v0.1.0 updated bundle — stage UI + write-permission preflight (2026-12-31)
+
+- Root cause of the user's reported failure was found in the saved logs:
+  `...epub.tmp` in `D:\edgedownload` raised `PermissionError` after conversion.
+  The existing intermediate result was used to generate the EPUB successfully
+  into a writable workspace location.
+- New preflight `_output_path_problem()` writes and removes a tiny probe file
+  in the chosen output directory and opens an existing output read-write to
+  detect read-only/locked targets.
+- GUI test with an intentionally unwritable output target:
+  warning appeared before processing → save dialog opened at Desktop →
+  after choosing a writable path conversion started automatically with no
+  second click. A 2-page native fixture and a 2-page scan fixture both produced
+  valid EPUBs. (The scan run also exercised the plate confirmation dialog.)
+- UI now shows current step / total steps and substep details. Observed native
+  transitions: `第 1 / 7 步 · 检查 PDF` → `第 2 / 7 步 · 准备页面` →
+  `第 4 / 7 步 · 重建版面` → `第 6 / 7 步 · 生成 EPUB` →
+  `第 7 / 7 步 · 校验 EPUB`; OCR was logged as skipped. Observed scan
+  transitions included `第 3 / 7 步 · OCR 识别` with
+  `OCR 已识别 1 / 2 页 · 并行进程 4` and
+  `第 5 / 7 步 · 确认图表页（等待确认）`.
+- Final scene records contained all 7 stages; the completion dialog and log
+  listed all 7 stage states. A completed scan on the rebuilt EXE's engine path
+  again passed the full pipeline and custom validator.

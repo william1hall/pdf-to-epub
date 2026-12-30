@@ -29,12 +29,22 @@ a GitHub Release. Do not commit `dist/` or the build tools to the repository.
 
 1. Choose a PDF (and optionally a page range such as `1-30` or `23,24`).
 2. Click **开始转换**.
-3. For scanned pages it runs RapidOCR locally, showing page progress.
-4. If candidates for figure/table/blank pages exist, it asks whether to keep
+3. Before any processing, it tries a small write probe in the output directory.
+   If the directory is not writable, it explains the problem and opens a save
+   dialog (starting at Desktop) for a new path; choosing a valid path resumes
+   automatically. A locked or read-only existing target is rejected as well.
+4. While running, the main status line always names the current step
+   (`第 N / 7 步 · 阶段名`) and total progress, with sub-progress such as
+   `正在渲染页面并提取文字坐标：12 / 437 页` or `OCR 已识别 12 / 437 页`.
+   A text-layer PDF marks OCR as skipped. The bottom log records all stage
+   transitions, and the final success/failure dialog includes the full list.
+5. For scanned pages it runs RapidOCR locally. The figure page step shows a
+   waiting state while its confirmation dialog is open.
+6. If candidates for figure/table/blank pages exist, it asks whether to keep
    them as whole-page images. This is the human review gate.
-5. It builds and validates the EPUB and offers to open the result. A
+7. It builds and validates the EPUB and offers to open the result. A
    `<book>.review.md` report is written beside the EPUB.
-6. The result can be stopped while running; temporary files stay beside the
+8. The result can be stopped while running; temporary files stay beside the
    output under `.pdf-to-epub-work/` on errors, or in the system temp folder
    if that location is not writable.
 

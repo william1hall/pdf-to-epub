@@ -19,6 +19,8 @@ Windows 10/11 x64 可用；不需要另外安装 Python，转换完全在本机�
 
 ![Windows 桌面版截图](desktop/screenshot.png)
 
+转换时主界面会实时显示当前所处阶段（例如「第 2 / 7 步 · 准备页面」）、总进度和该阶段的子进度（例如「12 / 437 页」）。开始前会先检查输出目录是否可写；若不可写，会提示重新选择保存位置，选好后自动继续。完成或失败时，结果对话框和日志中都会给出完整的 7 步阶段记录。
+
 > 桌面程序包含 PyMuPDF（AGPL-3.0）等第三方依赖；再分发前请阅读
 > [desktop/THIRD_PARTY_NOTICES.md](desktop/THIRD_PARTY_NOTICES.md)。
 
