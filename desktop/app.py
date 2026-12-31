@@ -20,7 +20,7 @@ import traceback
 import webbrowser
 from pathlib import Path
 
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.1.1"
 REPO_URL = "https://github.com/william1hall/pdf-to-epub"
 APP_TITLE = "PDF → EPUB 本地转换器"
 

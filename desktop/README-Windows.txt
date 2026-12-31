@@ -1,7 +1,7 @@
 PDF → EPUB 本地转换器
 =====================
 
-版本：0.1.0
+版本：0.1.1
 项目：https://github.com/william1hall/pdf-to-epub
 
 使用方法

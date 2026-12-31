@@ -104,3 +104,10 @@ Not yet validated for the EXE:
 - Final scene records contained all 7 stages; the completion dialog and log
   listed all 7 stage states. A completed scan on the rebuilt EXE's engine path
   again passed the full pipeline and custom validator.
+
+## v0.1.1 version bump
+
+Same fixed code as the updated v0.1.0 bundle above; the GUI `APP_VERSION` was
+changed to `0.1.1`, the bundle was rebuilt, and `PDF-to-EPUB.exe --version`
+reports `0.1.1`. This is the archive published as the replacement release
+after the immutable v0.1.0 release was removed.
